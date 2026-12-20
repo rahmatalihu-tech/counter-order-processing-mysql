@@ -1,0 +1,13 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.16 3.55.0 SELECT id,placed FROM orders WHERE user=42 ORDER BY placed DESC,id DESC LIMIT 10
+1000 None [(4, 0, 216, 'SCAN orders'), (18, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+1000 User [(5, 0, 61, 'SEARCH orders USING INDEX ix (user=?)'), (20, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+1000 History [(4, 0, 56, 'SEARCH orders USING COVERING INDEX ix (user=?)')]
+10000 None [(4, 0, 216, 'SCAN orders'), (18, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+10000 User [(5, 0, 61, 'SEARCH orders USING INDEX ix (user=?)'), (20, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+10000 History [(4, 0, 56, 'SEARCH orders USING COVERING INDEX ix (user=?)')]
+100000 None [(4, 0, 216, 'SCAN orders'), (18, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+100000 User [(5, 0, 61, 'SEARCH orders USING INDEX ix (user=?)'), (20, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+100000 History [(4, 0, 56, 'SEARCH orders USING COVERING INDEX ix (user=?)')]
+1000000 None [(4, 0, 216, 'SCAN orders'), (18, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+1000000 User [(5, 0, 61, 'SEARCH orders USING INDEX ix (user=?)'), (20, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]
+1000000 History [(4, 0, 56, 'SEARCH orders USING COVERING INDEX ix (user=?)')]

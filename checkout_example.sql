@@ -1,0 +1,16 @@
+USE counter;
+INSERT INTO cart VALUES(2,1,2);
+START TRANSACTION;
+INSERT INTO orders(user) VALUES(2);
+SET @r=LAST_INSERT_ID();
+INSERT INTO order_lines VALUES(@r,1,2,1450);
+ROLLBACK;
+SELECT @r,(SELECT COUNT(*) FROM cart),(SELECT stock FROM products WHERE id=1),(SELECT COUNT(*) FROM orders);
+START TRANSACTION;
+INSERT INTO orders(user) VALUES(2);
+SET @r=LAST_INSERT_ID();
+INSERT INTO order_lines VALUES(@r,1,2,1450);
+INSERT INTO payments(oid,amount) SELECT oid,total FROM totals WHERE oid=@r;
+DELETE FROM cart WHERE user=2;
+COMMIT;
+SELECT @r,(SELECT COUNT(*) FROM cart),(SELECT stock FROM products WHERE id=1),(SELECT COUNT(*) FROM orders),(SELECT amount FROM payments WHERE oid=@r);

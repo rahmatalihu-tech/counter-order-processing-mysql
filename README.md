@@ -54,4 +54,3 @@ MySQL 8.4.13 ran Counter.sql, the two checkout transactions and the benchmark th
 ## Submission
 
 Fill in the school, name, ID and submission date in Report.docx, plus the name on the abstract page and first slide. Confirm the tutor and major. Export the edited report as PDF and check the contents page. Review the AI disclosure against the course rules. Submit the MySQL file with the report.
-
